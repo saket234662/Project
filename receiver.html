@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Dashboard - FeedHope</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-heart"></i>
+                <h2>FeedHope</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="listings.html">Food Listings</a></li>
+                <li><a href="donate.html">Donate</a></li>
+                <li><a href="dashboard.html">For Donors</a></li>
+                <li><a href="receiver.html" class="active">NGO Dashboard</a></li>
+            </ul>
+            <div class="nav-auth">
+                <a href="profile.html" class="btn-login"><i class="fas fa-user"></i> Profile</a>
+                <a href="index.html" class="btn-signup">Logout</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Receiver Dashboard Section -->
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>NGO Receiver Dashboard</h2>
+                <div class="header-actions">
+                    <button class="btn-outline"><i class="fas fa-filter"></i> Filter</button>
+                    <button class="btn-primary"><i class="fas fa-sync-alt"></i> Refresh</button>
+                </div>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h4>24</h4>
+                    <p>Available Donations</p>
+                </div>
+                <div class="stat-card">
+                    <h4>18</h4>
+                    <p>Requests Sent</p>
+                </div>
+                <div class="stat-card">
+                    <h4>15</h4>
+                    <p>Successful Pickups</p>
+                </div>
+                <div class="stat-card">
+                    <h4>3</h4>
+                    <p>Pending Requests</p>
+                </div>
+            </div>
+
+            <div class="dashboard-cards">
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-utensils"></i> Available Donations Nearby</h3>
+                    <div class="donation-list">
+                        <div class="donation-item highlighted">
+                            <div class="donation-info">
+                                <h4>Fresh Bakery Items <span class="badge urgent">Urgent</span></h4>
+                                <p><i class="fas fa-weight"></i> 20 portions</p>
+                                <p><i class="fas fa-clock"></i> Expires: Today, 6:00 PM</p>
+                                <p><i class="fas fa-map-marker-alt"></i> Downtown Bakery, 1.2km away</p>
+                            </div>
+                            <div class="donation-actions">
+                                <button class="btn-primary">Request</button>
+                                <button class="btn-outline">Details</button>
+                            </div>
+                        </div>
+                        <div class="donation-item">
+                            <div class="donation-info">
+                                <h4>Vegetable Platter</h4>
+                                <p><i class="fas fa-weight"></i> 15 servings</p>
+                                <p><i class="fas fa-clock"></i> Expires: Today, 8:00 PM</p>
+                                <p><i class="fas fa-map-marker-alt"></i> City Cafe, 3.5km away</p>
+                            </div>
+                            <div class="donation-actions">
+                                <button class="btn-primary">Request</button>
+                                <button class="btn-outline">Details</button>
+                            </div>
+                        </div>
+                        <div class="donation-item">
+                            <div class="donation-info">
+                                <h4>Sandwiches & Wraps</h4>
+                                <p><i class="fas fa-weight"></i> 25 pieces</p>
+                                <p><i class="fas fa-clock"></i> Expires: Tomorrow, 10:00 AM</p>
+                                <p><i class="fas fa-map-marker-alt"></i> University Cafeteria, 2.8km away</p>
+                            </div>
+                            <div class="donation-actions">
+                                <button class="btn-primary">Request</button>
+                                <button class="btn-outline">Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="view-all">
+                        <a href="listings.html">View all available donations <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon success">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Pickup completed - Fresh Fruits</h4>
+                                <p>From: City Market</p>
+                                <p class="activity-time">Today, 11:30 AM</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon pending">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Request sent - Bakery Items</h4>
+                                <p>To: Downtown Bakery</p>
+                                <p class="activity-time">Today, 10:15 AM</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon success">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Pickup completed - Prepared Meals</h4>
+                                <p>From: Office Catering</p>
+                                <p class="activity-time">Yesterday, 5:45 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <h3><i class="fas fa-truck"></i> Scheduled Pickups</h3>
+                <div class="pickup-list">
+                    <div class="pickup-item">
+                        <div class="pickup-info">
+                            <h4>Fresh Bakery Items</h4>
+                            <p><i class="fas fa-clock"></i> Today, 6:00 PM</p>
+                            <p><i class="fas fa-map-marker-alt"></i> Downtown Bakery</p>
+                            <p><i class="fas fa-user"></i> Contact: John (555-0123)</p>
+                        </div>
+                        <div class="pickup-actions">
+                            <button class="btn-primary">Confirm</button>
+                            <button class="btn-outline">Message</button>
+                        </div>
+                    </div>
+                    <div class="pickup-item">
+                        <div class="pickup-info">
+                            <h4>Vegetable Platter</h4>
+                            <p><i class="fas fa-clock"></i> Tomorrow, 11:00 AM</p>
+                            <p><i class="fas fa-map-marker-alt"></i> City Cafe</p>
+                            <p><i class="fas fa-user"></i> Contact: Sarah (555-0187)</p>
+                        </div>
+                        <div class="pickup-actions">
+                            <button class="btn-primary">Confirm</button>
+                            <button class="btn-outline">Message</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Request Modal -->
+    <div class="modal" id="requestModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Request Food Donation</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="requestForm">
+                    <div class="form-group">
+                        <label for="organization">Organization Name</label>
+                        <input type="text" id="organization" value="Community Food Bank" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="recipientCount">Estimated Recipients</label>
+                        <input type="number" id="recipientCount" placeholder="How many people will this feed?" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pickupTime">Preferred Pickup Time</label>
+                        <input type="datetime-local" id="pickupTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message to Donor (Optional)</label>
+                        <textarea id="message" placeholder="Introduce your organization and how this donation will be used"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-heart"></i>
+                        <h2>FeedHope</h2>
+                    </div>
+                    <p>Reducing food waste, fighting hunger</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="listings.html">Food Listings</a></li>
+                        <li><a href="donate.html">Donate</a></li>
+                        <li><a href="receiver.html">NGO Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Hope Street, City, Country</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@feedhope.org</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 FeedHope. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Receiver-specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Request buttons
+            const requestButtons = document.querySelectorAll('.donation-actions .btn-primary');
+            const requestModal = document.getElementById('requestModal');
+            const closeModal = document.querySelector('.close');
+            
+            requestButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    requestModal.style.display = 'block';
+                });
+            });
+            
+            if (closeModal) {
+                closeModal.addEventListener('click', () => {
+                    requestModal.style.display = 'none';
+                });
+            }
+            
+            window.addEventListener('click', (e) => {
+                if (e.target === requestModal) {
+                    requestModal.style.display = 'none';
+                }
+            });
+            
+            // Request form submission
+            const requestForm = document.getElementById('requestForm');
+            if (requestForm) {
+                requestForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    alert('Your request has been sent to the donor! You will be notified when they respond.');
+                    requestModal.style.display = 'none';
+                    requestForm.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FeedHope</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        /* Dashboard Responsive Styles */
+        @media (max-width: 992px) {
+            .dashboard {
+                padding: 80px 5% 40px;
+            }
+            
+            .dashboard-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            
+            .dashboard-cards {
+                flex-direction: column;
+            }
+            
+            .dashboard-card {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .pickup-item {
+                flex-direction: column;
+            }
+            
+            .pickup-actions {
+                margin-top: 15px;
+                display: flex;
+                justify-content: flex-start;
+                gap: 10px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .dashboard {
+                padding: 70px 5% 30px;
+            }
+            
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .donation-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .donation-item button {
+                margin-top: 10px;
+            }
+            
+            .modal-content {
+                width: 90%;
+                margin: 10% auto;
+            }
+        }
+    </style>
+    <script src="js/auth.js" defer></script>
+</head>
+<body>
+    <script>
+        // Check if user is logged in, redirect to login if not
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!localStorage.getItem('token')) {
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+    <!-- Header Section -->
+    <header>
+        <nav class="navbar">
+            <div class="logo animate__animated animate__heartBeat animate__delay-1s">
+                <i class="fas fa-heart"></i>
+                <h2>FeedHope</h2>
+            </div>
+            <ul class="nav-links animate__animated animate__fadeInDown animate__delay-1s">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="listings.html">Food Listings</a></li>
+                <li><a href="donate.html">Donate</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="receiver.html">For NGOs</a></li>
+            </ul>
+            <div class="nav-auth animate__animated animate__fadeInDown animate__delay-1s">
+                <!-- Will be dynamically updated by auth.js -->
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-header animate__animated animate__fadeInDown">
+                <h2>Donor Dashboard</h2>
+                <button class="btn-primary" id="addDonationBtn"><i class="fas fa-plus"></i> Add Food Donation</button>
+            </div>
+
+            <div class="dashboard-stats animate__animated animate__fadeInUp animate__delay-1s">
+                <div class="stat-card">
+                    <h4>12</h4>
+                    <p>Total Donations</p>
+                </div>
+                <div class="stat-card">
+                    <h4>8</h4>
+                    <p>Completed</p>
+                </div>
+                <div class="stat-card">
+                    <h4>3</h4>
+                    <p>Pending</p>
+                </div>
+                <div class="stat-card">
+                    <h4>1</h4>
+                    <p>Expired</p>
+                </div>
+            </div>
+
+            <div class="dashboard-cards animate__animated animate__fadeInUp animate__delay-1s">
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-utensils"></i> Recent Donations</h3>
+                    <div class="donation-list">
+                        <div class="donation-item">
+                            <div class="donation-info">
+                                <h4>Fresh Bakery Items</h4>
+                                <p>Added: Today, 10:30 AM</p>
+                                <p>Status: <span class="status pending">Pending</span></p>
+                            </div>
+                            <button class="btn-outline">Details</button>
+                        </div>
+                        <div class="donation-item">
+                            <div class="donation-info">
+                                <h4>Vegetable Platter</h4>
+                                <p>Added: Yesterday, 4:15 PM</p>
+                                <p>Status: <span class="status completed">Completed</span></p>
+                            </div>
+                            <button class="btn-outline">Details</button>
+                        </div>
+                        <div class="donation-item">
+                            <div class="donation-info">
+                                <h4>Sandwiches & Wraps</h4>
+                                <p>Added: Sept 12, 2:00 PM</p>
+                                <p>Status: <span class="status completed">Completed</span></p>
+                            </div>
+                            <button class="btn-outline">Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-chart-line"></i> Impact Overview</h3>
+                    <div class="impact-chart">
+                        <canvas id="impactChart" width="400" height="250"></canvas>
+                    </div>
+                    <p class="chart-note">You've helped provide 124 meals to those in need!</p>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <h3><i class="fas fa-calendar"></i> Upcoming Pickups</h3>
+                <div class="pickup-list">
+                    <div class="pickup-item">
+                        <div class="pickup-info">
+                            <h4>Fresh Bakery Items</h4>
+                            <p><i class="fas fa-clock"></i> Today, 6:00 PM</p>
+                            <p><i class="fas fa-map-marker-alt"></i> Downtown Bakery</p>
+                            <p><i class="fas fa-user"></i> Community Food Bank</p>
+                        </div>
+                        <div class="pickup-actions">
+                            <button class="btn-primary">Confirm</button>
+                            <button class="btn-outline">Reschedule</button>
+                        </div>
+                    </div>
+                    <div class="pickup-item">
+                        <div class="pickup-info">
+                            <h4>Vegetable Platter</h4>
+                            <p><i class="fas fa-clock"></i> Tomorrow, 11:00 AM</p>
+                            <p><i class="fas fa-map-marker-alt"></i> City Cafe</p>
+                            <p><i class="fas fa-user"></i> Homeless Shelter</p>
+                        </div>
+                        <div class="pickup-actions">
+                            <button class="btn-primary">Confirm</button>
+                            <button class="btn-outline">Reschedule</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Donation Modal -->
+    <div class="modal" id="addDonationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Food Donation</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="donationForm">
+                    <div class="form-group">
+                        <label for="foodType">Food Type</label>
+                        <select id="foodType" required>
+                            <option value="">Select food type</option>
+                            <option value="bakery">Bakery Items</option>
+                            <option value="prepared">Prepared Food</option>
+                            <option value="produce">Fruits & Vegetables</option>
+                            <option value="dairy">Dairy Products</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity">Quantity</label>
+                        <input type="number" id="quantity" placeholder="Number of portions/servings" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expiry">Pickup By</label>
+                        <input type="datetime-local" id="expiry" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description (Optional)</label>
+                        <textarea id="description" placeholder="Additional details about the food"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Pickup Location</label>
+                        <input type="text" id="location" placeholder="Address for pickup" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Submit Donation</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-heart"></i>
+                        <h2>FeedHope</h2>
+                    </div>
+                    <p>Reducing food waste, fighting hunger</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="listings.html">Food Listings</a></li>
+                        <li><a href="donate.html">Donate</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Hope Street, City, Country</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@feedhope.org</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 FeedHope. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
